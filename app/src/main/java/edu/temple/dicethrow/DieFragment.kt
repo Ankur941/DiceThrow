@@ -70,4 +70,14 @@ class DieFragment : Fragment() {
             outState.putInt(CURRENT_ROLL_KEY, this)
         }
     }
+
+    companion object {
+        fun newInstance(sides: Int) =
+            DieFragment().apply {
+                arguments = Bundle().apply {
+                    putInt(DIESIDE, sides)
+
+                }
+            }
+    }
 }
