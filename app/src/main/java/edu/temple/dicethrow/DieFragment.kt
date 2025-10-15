@@ -1,6 +1,5 @@
 package edu.temple.dicethrow
 
-import android.app.Fragment
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -12,32 +11,23 @@ import kotlin.random.Random
 class DieFragment : Fragment() {
 
     val DIESIDE = "sidenumber"
-
     val CURRENT_ROLL_KEY = "currentroll"
-
-
     lateinit var dieTextView: TextView
 
-    //var dieSides: Int = 6
-
-    var dieSides: Int = 6
-
-    var currentRoll = dieSides
+    var dieSides: Int = 20
+    var currentRoll : Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-
-
         super.onCreate(savedInstanceState)
-
-
-       savedInstanceState?.let {
-            it.getInt(CURRENT_ROLL_KEY).run {
+        savedInstanceState?.let {
+            it.getInt(CURRENT_ROLL_KEY).run{
                 currentRoll = this
             }
         }
-
         arguments?.let {
-            dieSides = it.getInt(DIESIDE)
+            it.getInt(DIESIDE).run {
+                dieSides = this
+            }
         }
     }
 
@@ -53,41 +43,31 @@ class DieFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if(currentRoll != null) {
-            currentRoll?.run {
+        if(currentRoll != null){
+            currentRoll?.run{
                 updateView(this)
             }
-        }else {
-            rollDie()
+        }else{
+            throwDie()
         }
-
-
-
-
     }
 
-
-    fun rollDie() {
-        currentRoll = (Random.nextInt(dieSides )+1).toString()
-        currentRoll?.run {
+    fun throwDie() {
+        currentRoll = (Random.nextInt(dieSides ) + 1)
+        currentRoll?.run{
             updateView(this)
         }
+        // dieTextView.text = Random.nextInt(dieSides).toString()
     }
 
-    private fun updateView(Int){
+    private fun updateView(value: Int){
         dieTextView.text = value.toString()
-
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
+    override fun onSaveInstanceState(outState: Bundle){
         super.onSaveInstanceState(outState)
-        currentRoll?.run {
-            outState.putInt(CURRENT_ROLL_KEY, currentRoll)
+        currentRoll?.run{
+            outState.putInt(CURRENT_ROLL_KEY, this)
         }
-
-
     }
-
-
-
 }
